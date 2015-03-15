@@ -64,7 +64,7 @@ Two important different parts exist of a configuration: one with the default par
 
 #### Unique parameters
 
-It is feasible to add unique configurations for each tool. The represented parameters above can be used like `MinSize`, `MaxSize`, `Scenarios`, `Queries` furthermore unique `Benchmark` and `Generation` arguments can be given. Exactly the same constraints exist for these parameters as in the case of the default configuration. One exceptional element is the `Tool` key which represents only one certain tool and does not behave as a container like in the other case. Note that the `UniqueConfigurations` key is an array which contains JSON objects like the represented one above. Rule of thumb is that the unique configuration parameters always override the default ones for the certain tool.
+It is feasible to add unique configurations for each tool. The represented parameters above can be used like `MinSize`, `MaxSize`, `Scenarios`, `Queries` furthermore unique `Benchmark` argument can be given. Exactly the same constraints exist for these parameters as in the case of the default configuration. One exceptional element is the `Tool` key which represents only one certain tool and does not behave as a container like in the other case. Note that the `UniqueConfigurations` key is an array which contains JSON objects like the represented one above. Rule of thumb is that the unique configuration parameters always override the default ones for the certain tool.
 
 #### Examples
 
@@ -79,7 +79,7 @@ It is feasible to add unique configurations for each tool. The represented param
     "maxPermSize": "256m"
   },
   "Arguments": {
-    "Generator": "",
+    "Generator": "--format rdfxml",
     "Benchmark": "-inferencing"
   },
   "IterationCount": 10,
@@ -102,7 +102,6 @@ It is feasible to add unique configurations for each tool. The represented param
     {
       "Tool": "sesame",
       "Benchmark": "-inferencing",
-      "Generator": "--format rdfxml",
       "MinSize": 1,
       "MaxSize": 16,
       "Queries": [
