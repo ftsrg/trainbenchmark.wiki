@@ -122,7 +122,7 @@ It is feasible to add unique configurations for each tool. The represented param
   * RDF model User, size 1-32
   * RDF model Repair, size 1-16
 
-Multiply generation and build processes are prevented.
+Multiple generation and build processes are prevented.
 * Measure: 
   * Sesame:User,**Repair**,**PosLength**,1-**16**
   * Allegro: User, RouteSensor, SignalNeighbor, 1-32
