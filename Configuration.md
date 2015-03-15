@@ -11,6 +11,10 @@ A typical configuration JSON file is shown below:
     "xmx": "2g",
     "maxPermSize": "256m"
   },
+  "Arguments": {
+    "Generator": "",
+    "Benchmark": ""
+  },
   "IterationCount": 10,
   "MinSize": 1,
   "MaxSize": 8,
@@ -48,10 +52,11 @@ Two important different parts exist of a configuration: one with the default par
 
 #### Default parameters
 * Maven and Java opts: Memory related parameters for the Maven build tool and the Java Virtual Machine. The metrics' dimensions are key sensitive and the usual abbreviations can be used (g, m).
+* Benchmark and Generation arguments: It is possible to give extra arguments as strings. Constraints are not defined for these parameters.
 * IterationCount: Represents the maximum execution number of re-check and edit phases. Cannot be negative or zero.
 * MinSize and MaxSize: The size of the generated models. Must be positive and MinSize cannot be lower than MaxSize.
 * ModificationMethod: Can be `constant` or `resultSet`. Affects the number of modified elements during the benchmark measurement.
-* ModificationConstant: In the case of constant method represents the punctual number of modified elements.
+* ModificationConstant: In the case of constant method represents the exact number of modified elements.
 * Queries: The benchmark case. More than one can be given as an array. Possible parameters: `PosLength`, `RouteSensor`, `SwitchSensor`, `SignalNeighbor`.
 * Scenarios: An array, can be `User`, `Repair`, `Batch`. Affect the entire workflow of the Train Benchmark.
 * Series: Cannot be negative or zero. The same benchmark measurement process will be repeated with the same configuration as many times as specified by the Series parameter.
@@ -59,7 +64,7 @@ Two important different parts exist of a configuration: one with the default par
 
 #### Unique parameters
 
-It is feasible to add unique configurations for each tool. The represented parameters above can be used like `MinSize`, `MaxSize`, `Scenarios`, `Queries`. Exactly the same constraints exist for these parameters as in the case of the default configuration. One exceptional element is the Tool key which represents only one certain tool and does not behave as a container like in the other case. Note that the `UniqueConfigurations` key is an array which contains objects, like the represented one above. Rule of thumb is that the unique configuration parameters always override the default ones for the certain tool.
+It is feasible to add unique configurations for each tool. The represented parameters above can be used like `MinSize`, `MaxSize`, `Scenarios`, `Queries` furthermore unique `Benchmark` and `Generation` arguments can be given. Exactly the same constraints exist for these parameters as in the case of the default configuration. One exceptional element is the `Tool` key which represents only one certain tool and does not behave as a container like in the other case. Note that the `UniqueConfigurations` key is an array which contains JSON objects like the represented one above. Rule of thumb is that the unique configuration parameters always override the default ones for the certain tool.
 
 #### Examples
 
@@ -72,6 +77,10 @@ It is feasible to add unique configurations for each tool. The represented param
   "JAVA_OPTS": {
     "xmx": "2g",
     "maxPermSize": "256m"
+  },
+  "Arguments": {
+    "Generator": "",
+    "Benchmark": "-inferencing"
   },
   "IterationCount": 10,
   "MinSize": 1,
@@ -92,6 +101,7 @@ It is feasible to add unique configurations for each tool. The represented param
   "UniqueConfigurations": [
     {
       "Tool": "sesame",
+      "Benchmark": "-inferencing",
       "MinSize": 1,
       "MaxSize": 16,
       "Queries": [
@@ -111,7 +121,7 @@ It is feasible to add unique configurations for each tool. The represented param
   * RDF model User, size 1-32
   * RDF model Repair, size 1-16
 
-Multiplication generation and build processes are prevented.
+Multiply generation and build processes are prevented.
 * Measure: 
   * Sesame:User,**Repair**,**PosLength**,1-**16**
   * Allegro: User, RouteSensor, SignalNeighbor, 1-32
@@ -126,6 +136,10 @@ Some unique parameters can be avoided.
   "JAVA_OPTS": {
     "xmx": "2g",
     "maxPermSize": "256m"
+  },
+  "Arguments": {
+    "Generator": "",
+    "Benchmark": ""
   },
   "IterationCount": 10,
   "MinSize": 1,
@@ -164,4 +178,4 @@ Some unique parameters can be avoided.
   * Sesame:User,PosLength,1-**32**
   * Allegro: User, RouteSensor, SignalNeighbor, 1-32
 
-Note that the only one obligatory unique parameter exists, thus the `Tool` key. There is a chance when giving unique parameters is not a necessity, therefore the `UniqueConfigurations` array can be empty without problem.
+Note that only one obligatory unique parameter exists, which is the `Tool` key. Naturally that is also imaginable to run the benchmark without any unique configuration, therefore the `UniqueConfigurations` array can be empty without any problem.
