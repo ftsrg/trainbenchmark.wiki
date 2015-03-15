@@ -12,7 +12,7 @@ A typical configuration JSON file is shown below:
     "maxPermSize": "256m"
   },
   "Arguments": {
-    "Generator": "",
+    "Generator": "--format rdfxml",
     "Benchmark": ""
   },
   "IterationCount": 10,
@@ -102,6 +102,7 @@ It is feasible to add unique configurations for each tool. The represented param
     {
       "Tool": "sesame",
       "Benchmark": "-inferencing",
+      "Generator": "--format rdfxml",
       "MinSize": 1,
       "MaxSize": 16,
       "Queries": [
