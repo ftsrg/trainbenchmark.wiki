@@ -57,10 +57,10 @@ Two important different parts exist of a configuration: one with the default par
 * MinSize and MaxSize: The size of the generated models. Must be positive and MinSize cannot be lower than MaxSize.
 * ModificationMethod: Can be `constant` or `resultSet`. Affects the number of modified elements during the benchmark measurement.
 * ModificationConstant: In the case of constant method represents the exact number of modified elements.
-* Queries: The benchmark case. More than one can be given as an array. Possible parameters: `PosLength`, `RouteSensor`, `SwitchSensor`, `SignalNeighbor`.
+* Queries: The benchmark case. More than one can be given as an array. Possible parameters: `PosLength`, `RouteSensor`, `SwitchSensor`, `SemaphoreNeighbor`, `SwitchSet`, `ConnectedSegments`.
 * Scenarios: An array, can be `User`, `Repair`, `Batch`. Affect the entire workflow of the Train Benchmark.
 * Series: Cannot be negative or zero. The same benchmark measurement process will be repeated with the same configuration as many times as specified by the Series parameter.
-* Tools: The certain tools on which the measurements will be executed. More than one parameter can be given as an array. The possible parameters: `allegro`, `drools5`, `drools6`, `emfincquery`, `java`, `jena`, `mysql`,`neo4j`, `sesame`, `virtuoso`
+* Tools: The certain tools on which the measurements will be executed. More than one parameter can be given as an array. The possible parameters: `allegro`, `drools5`, `drools6`, `emfincquery`, `java`, `jena`, `memsql`, `mysql`, `neo4j`, `sesame`, `virtuoso`
 
 #### Unique parameters
 
