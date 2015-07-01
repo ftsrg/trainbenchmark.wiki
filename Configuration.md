@@ -4,12 +4,10 @@ A typical configuration JSON file is shown below:
 ```
 {
   "MAVEN_OPTS": {
-    "Xmx": "512m",
-    "XX:MaxPermSize": "256m"
+    "Xmx": "512m"
   },
   "JAVA_OPTS": {
-    "xmx": "2g",
-    "maxPermSize": "256m"
+    "xmx": "2g"
   },
   "Arguments": {
     "Generator": "--format rdfxml",
@@ -71,12 +69,10 @@ It is feasible to add unique configurations for each tool. The represented param
 ```
 {
   "MAVEN_OPTS": {
-    "Xmx": "512m",
-    "XX:MaxPermSize": "256m"
+    "Xmx": "512m"
   },
   "JAVA_OPTS": {
-    "xmx": "2g",
-    "maxPermSize": "256m"
+    "xmx": "2g"
   },
   "Arguments": {
     "Generator": "--format rdfxml",
@@ -130,12 +126,10 @@ Some unique parameters can be avoided.
 ```
 {
   "MAVEN_OPTS": {
-    "Xmx": "512m",
-    "XX:MaxPermSize": "256m"
+    "Xmx": "512m"
   },
   "JAVA_OPTS": {
-    "xmx": "2g",
-    "maxPermSize": "256m"
+    "xmx": "2g"
   },
   "Arguments": {
     "Generator": "",
