@@ -13,7 +13,7 @@ sudo apt-get install -y rapper graphviz
 #### Visualization script
 
 ```bash
-MODEL=railway-xform-1
+MODEL=railway-repair-1
 rapper -i turtle $MODEL.ttl -o dot | dot -Tpdf > $MODEL.pdf
 ```
 
