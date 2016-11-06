@@ -1,1 +1,1 @@
-* [[Visualizing the model]]
+Wiki closed, please use the main repository.
